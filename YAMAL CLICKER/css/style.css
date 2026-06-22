@@ -1,0 +1,713 @@
+:root {
+  --fond: #ffffff;
+  --fond-alt: #f5f5f4;
+  --texte: #16181c;
+  --texte-att: #6b7280;
+  --bordure: #e3e4e1;
+  --vert: #1c7c3f;
+  --vert-clair: #e9f6ee;
+  --rouge: #b3261e;
+  --or: #b5790a;
+  --or-fond: #fdf3e0;
+  --rayon: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Un élément avec l'attribut hidden ne doit jamais être affiché, même si une
+   règle de composant définit un display (flex/grid...). */
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete-titre {
+  display: flex;
+  flex-direction: column;
+  margin-right: auto;
+}
+
+.entete-titre h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.2px;
+}
+
+.entete-sous-titre {
+  font-size: 0.75rem;
+  color: var(--texte-att);
+}
+
+.entete-stats {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+
+.stat-valeur {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--texte-att);
+}
+
+.entete-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.bouton {
+  border: 1px solid var(--bordure);
+  background: var(--fond);
+  color: var(--texte);
+  padding: 8px 14px;
+  border-radius: var(--rayon);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.bouton:hover {
+  background: var(--fond-alt);
+}
+
+.bouton-prestige {
+  border-color: var(--or);
+  color: var(--or);
+}
+
+.bouton-reset {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.contenu {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.2fr);
+  gap: 24px;
+  padding: 24px;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.zone-clic {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ballon {
+  width: 340px;
+  height: 340px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.08s ease;
+  user-select: none;
+}
+
+.ballon-icone {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.ballon:active {
+  transform: scale(0.95);
+}
+
+.ballon-clic {
+  animation: rebond 0.18s ease;
+}
+
+@keyframes rebond {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.88) rotate(-4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.feedback-clics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.feedback-clic {
+  position: absolute;
+  color: var(--vert);
+  font-weight: 700;
+  font-size: 1rem;
+  transform: translate(-50%, -50%);
+  animation: flottement 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes flottement {
+  0% { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translateY(-60px); }
+}
+
+.particule-ballon {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 1.4rem;
+  animation: eclat-ballon 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes eclat-ballon {
+  0% { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.5); opacity: 0; }
+}
+
+.mercato {
+  position: absolute;
+  z-index: 10;
+}
+
+.mercato-bouton {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--or);
+  background: var(--or-fond);
+  font-size: 1.5rem;
+  animation: pulsation 1s ease-in-out infinite;
+}
+
+@keyframes pulsation {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.bonus-banniere {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--or-fond);
+  border: 1px solid var(--or);
+  color: var(--or);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  display: flex;
+  gap: 10px;
+  z-index: 15;
+}
+
+.boutique {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.section-titre {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 6px;
+}
+
+/* Seule la section Bâtiments est autorisée à défiler : elle prend tout l'espace
+   restant dans la boutique, le reste (succès/trophées/améliorations) garde sa
+   hauteur naturelle et ne défile jamais. */
+.section-batiments {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.section-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.section-entete .section-titre {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.quantite-achat {
+  display: flex;
+  gap: 4px;
+}
+
+.quantite-bouton {
+  border: 1px solid var(--bordure);
+  background: var(--fond);
+  color: var(--texte-att);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.quantite-bouton:hover {
+  background: var(--fond-alt);
+}
+
+.quantite-bouton.actif {
+  border-color: var(--or);
+  color: var(--or);
+  background: var(--or-fond);
+}
+
+.section-batiments .liste {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.liste-grille {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.liste-vide {
+  color: var(--texte-att);
+  font-size: 0.8rem;
+  margin: 4px 0;
+}
+
+.ligne {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 8px 12px;
+  color: var(--texte);
+  font-size: 0.82rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ligne-icone {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  background: var(--fond-alt);
+}
+
+.ligne-icone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ligne-nom {
+  font-weight: 600;
+  flex: 1;
+}
+
+.ligne-possede,
+.ligne-multiplicateur {
+  color: var(--texte-att);
+  min-width: 28px;
+}
+
+.ligne-taux {
+  color: var(--texte-att);
+  min-width: 60px;
+  text-align: right;
+}
+
+.ligne-cout {
+  font-weight: 600;
+  color: var(--or);
+  min-width: 80px;
+  text-align: right;
+}
+
+button.ligne.abordable {
+  border-color: var(--vert);
+}
+
+button.ligne.abordable:hover {
+  background: var(--vert-clair);
+}
+
+button.ligne.inabordable {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ligne.obtenu {
+  border-color: var(--vert);
+  color: var(--texte-att);
+  cursor: default;
+}
+
+.ligne.obtenu .ligne-cout {
+  color: var(--vert);
+}
+
+.ligne-succes {
+  border-color: var(--vert);
+}
+
+/* Succès et améliorations : carrés côte à côte plutôt que des lignes. */
+.liste-grille .ligne {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0;
+  padding: 5px;
+}
+
+.liste-grille .ligne-nom {
+  flex: none;
+  font-size: 0.64rem;
+  line-height: 1.15;
+}
+
+/* Panneau d'info au survol : un seul panneau fixe sur le côté (comme Cookie Clicker),
+   mis à jour selon l'élément survolé, plutôt qu'une bulle par carte. */
+.info-laterale {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 270px;
+  display: flex;
+  gap: 12px;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding: 14px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.info-laterale-icone {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+.info-laterale-icone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info-laterale-corps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.info-laterale-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.info-laterale-nom {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.info-laterale-cout {
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--or);
+  white-space: nowrap;
+}
+
+.info-laterale-badge {
+  align-self: flex-start;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--texte-att);
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.info-laterale-description {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--texte);
+  line-height: 1.35;
+}
+
+.info-laterale-pied {
+  margin: 4px 0 0;
+  font-size: 0.7rem;
+  color: var(--texte-att);
+  font-style: italic;
+}
+
+/* Animation de confirmation d'achat (bâtiments, améliorations). */
+.achat-clic {
+  animation: achat-rebond 0.18s ease;
+}
+
+@keyframes achat-rebond {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.93); }
+  100% { transform: scale(1); }
+}
+
+.notification-succes {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+}
+
+.notification-contenu {
+  position: relative;
+  background: var(--fond);
+  border: 1px solid var(--vert);
+  border-radius: var(--rayon);
+  padding: 14px 40px 14px 16px;
+  min-width: 260px;
+  max-width: 360px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notification-titre {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--vert);
+  font-weight: 700;
+}
+
+.notification-nom {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.notification-description {
+  font-size: 0.78rem;
+  color: var(--texte-att);
+}
+
+.notification-fermer {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--texte-att);
+}
+
+.notification-fermer:hover {
+  color: var(--texte);
+}
+
+.modale {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 70;
+}
+
+.modale-contenu {
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 24px;
+  max-width: 420px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modale-contenu h2 {
+  margin-top: 0;
+  color: var(--texte);
+}
+
+.modale-avertissement {
+  font-size: 0.8rem;
+  color: var(--texte-att);
+}
+
+.modale-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.modale-stats-contenu {
+  max-width: 480px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.stats-section {
+  margin-top: 14px;
+}
+
+.stats-section h3 {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 4px;
+}
+
+.stats-section p {
+  margin: 3px 0;
+  font-size: 0.8rem;
+  color: var(--texte-att);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stats-section p strong {
+  color: var(--texte);
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  html, body, .app {
+    height: auto;
+    overflow: visible;
+  }
+
+  .contenu {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .zone-clic {
+    min-height: 320px;
+  }
+
+  .section-batiments,
+  .section-batiments .liste {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .entete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .entete-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ballon {
+    width: 220px;
+    height: 220px;
+  }
+}
