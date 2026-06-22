@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"/c/Users/quero/Downloads/YAMAL CLICKER\" && mkdir -p css js/config js/systems js/ui assets)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(command -v chromium-cli)",
+      "Bash(command -v npx)",
+      "Bash(npx --yes playwright --version)",
+      "Read(//tmp/**)",
+      "Bash(curl -sv http://localhost:5050/index.html)",
+      "Bash(npx --yes playwright install chromium)",
+      "Bash(taskkill //F //PID 2316)",
+      "Bash(rm -f \"/c/Users/quero/Downloads/YAMAL CLICKER/assets/_test_screenshot.png\" \"/c/Users/quero/Downloads/YAMAL CLICKER/assets/_test2.png\" \"/c/Users/quero/Downloads/YAMAL CLICKER/assets/_test3.png\" /tmp/yamal_test*.mjs /tmp/yamal_debug.mjs \"/c/Users/quero/AppData/Local/Temp/yamal_test\"*.mjs)",
+      "Bash(netstat -ano)",
+      "Bash(awk '{print $5}')",
+      "Bash(taskkill //F //PID 17124)",
+      "Bash(rm -f \"/c/Users/quero/Downloads/YAMAL CLICKER/assets/_test4.png\" /tmp/yamal_test4.mjs /tmp/hover_debug*.mjs \"/c/Users/quero/AppData/Local/Temp/yamal_test4.mjs\" *)",
+      "Bash(taskkill //F //PID 2288)",
+      "Bash(rm -f \"/c/Users/quero/Downloads/YAMAL CLICKER/assets/_test5.png\" \"/c/Users/quero/Downloads/YAMAL CLICKER/assets/_test6.png\" /tmp/yamal_test*.mjs /tmp/mercato_*.mjs \"/c/Users/quero/AppData/Local/Temp/yamal_test\"*.mjs *)",
+      "Bash(taskkill //F //PID 10508)",
+      "Bash(taskkill //F //PID 23504)",
+      "Bash(taskkill //F //PID 26108)",
+      "Bash(taskkill //F //PID 18008)",
+      "Bash(curl -sI http://localhost:5050/index.html)",
+      "Bash(taskkill //F //PID 6636)",
+      "Bash(taskkill //F //PID 22028)",
+      "Bash(mkdir -p /tmp/imgtools)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node -e \"const sharp=require\\('sharp'\\); console.log\\('sharp ok', sharp.format ? Object.keys\\(sharp.format\\).slice\\(0,5\\) : sharp\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(taskkill //F //PID 5380)",
+      "Bash(taskkill //F //PID 3716)",
+      "Bash(sed -i \"s/locator\\('.modale-contenu'\\)/locator\\('.modale-stats-contenu'\\)/\" theme_crop.mjs)",
+      "Bash(node theme_crop.mjs)",
+      "Bash(taskkill //F //PID 15284)"
+    ],
+    "additionalDirectories": [
+      "c:\\c\\Users\\quero\\Downloads\\YAMAL CLICKER",
+      "\\tmp"
+    ]
+  }
+}
